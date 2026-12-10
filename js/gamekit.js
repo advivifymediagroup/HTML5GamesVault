@@ -12,6 +12,7 @@ window.GameKit = function (o) {
     return isNew;
   };
   K.show = (title, msg, btn) => {
+    const fl = $('flash'); if (fl) fl.style.opacity = 0;
     $('overTitle').textContent = title; $('overMsg').textContent = msg;
     $('overlayBtn').textContent = btn || 'Play again'; $('overlay').classList.add('show');
   };
@@ -37,6 +38,14 @@ window.GameKit = function (o) {
       osc.type = type || 'sine'; osc.frequency.value = freq || 440;
       g.gain.setValueAtTime(vol || 0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.1));
       osc.connect(g); g.connect(ac.destination); osc.start(t); osc.stop(t + (dur || 0.1));
+    } catch (e) {}
+  };
+  K.noise = (dur, vol, hp) => {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const n = Math.max(1, Math.floor(ac.sampleRate * dur)), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      const s = ac.createBufferSource(), g = ac.createGain(), f = ac.createBiquadFilter(), t = ac.currentTime; s.buffer = b; f.type = 'highpass'; f.frequency.value = hp || 800;
+      g.gain.setValueAtTime(vol || .1, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(f); f.connect(g); g.connect(ac.destination); s.start(t);
     } catch (e) {}
   };
   return K;

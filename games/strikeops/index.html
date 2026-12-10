@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+  <link rel="icon" type="image/png" sizes="48x48" href="../../assets/favicon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png" />
+  <meta name="description" content="A free 3D first-person team shooter in your browser. 5v5 team deathmatch with five weapons, bot teammates and respawns. No download." />
+  <title>Strike Ops — HTML5GamesVault</title>
+  <link rel="stylesheet" href="../../css/game.css?v=12" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    #game3d { width: 100%; max-width: 900px; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #05061a; touch-action: none; }
+    .stage-canvas-wrap { max-width: 900px; margin: 0 auto; }
+     @media (max-width:700px){ #game3d{aspect-ratio:4 / 3} } @media (pointer:coarse){ .game-status::after{content:" · Tip: tap Fullscreen and rotate your phone for the best view."} }
+  </style>
+</head>
+<body>
+  <header class="game-header">
+    <a href="../../index.html" class="brand-link"><img class="brand-img brand-img-dark" src="../../assets/logo-dark.png" alt="HTML5GamesVault" /><img class="brand-img brand-img-light" src="../../assets/logo-light.png" alt="HTML5GamesVault" /></a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+      <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z" fill="currentColor"/></svg>
+      <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.4 5.6l-1.55 1.55M7.15 16.85 5.6 18.4M18.4 18.4l-1.55-1.55M7.15 7.15 5.6 5.6"/></g></svg>
+    </button>
+  </header>
+
+  <main class="game-wrap">
+    <section class="game-stage">
+      <div class="scoreboard"><div class="score-box"><span>Blue</span><strong id="s1">0</strong></div><div class="score-box"><span>Red</span><strong id="s2">0</strong></div><div class="score-box"><span>K / D</span><strong id="s3">0</strong></div><div class="score-box"><span>Best</span><strong id="s4">0</strong></div></div>
+      <div class="stage-canvas-wrap">
+        <div id="game3d"></div>
+        <div class="message-overlay show" id="overlay">
+          <h3 id="overTitle">Strike Ops</h3>
+          <p id="overMsg">5v5 team deathmatch. Click Start, then click the view to capture the mouse.</p>
+          <button class="btn" id="overlayBtn">Start</button>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn" id="startBtn">Restart</button>
+        <button class="btn btn-alt" id="fsBtn">⛶ Fullscreen</button>
+      </div>
+      <div class="game-status" id="status">Click Start, then click the view to capture the mouse.</div>
+    </section>
+
+    <aside class="info-panel">
+      <h2>How to play</h2>
+      <p>Join a 5v5 team deathmatch in a walled arena. You and four bot teammates (blue) fight five red operatives — first team to 30 kills, or the highest score when the 5:00 timer ends, wins. Use cover: crates stop bullets below chest height, but you can shoot over them. Headshots do big damage.</p>
+      <div class="divider"></div>
+      <h2>Controls</h2>
+      <ul><li><span class="kbd">W A S D</span> move, <span class="kbd">Shift</span> sprint</li><li>Mouse aim (click the view to capture it), left-click to fire</li><li><span class="kbd">R</span> reload, <span class="kbd">1</span>–<span class="kbd">5</span> or wheel to switch weapon</li><li>Right-click or <span class="kbd">X</span> to scope the Longshot</li><li>Touch: left stick moves, drag the right side to look, FIRE / R / SWAP buttons</li></ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="../../index.html">All Games</a>
+      <a href="../../about.html">About</a>
+    </div>
+    <p>&copy; 2026 HTML5GamesVault. All rights reserved.</p>
+  </footer>
+
+  <script src="../../js/webgl-guard.js"></script>
+  <script src="../../js/three.min.js"></script>
+  <script src="../../js/scene-kit.js"></script>
+  <script src="../../js/gamekit.js?v=1"></script>
+  <script src="../../js/stage3d.js?v=3"></script>
+  <script src="../../js/fps3d.js?v=1"></script>
+  <script src="strikeops.js?v=1"></script>
+  <script src="../../js/fullscreen.js?v=1"></script>
+  <script src="../../js/theme.js"></script>
+</body>
+</html>

@@ -31,8 +31,8 @@ window.Arcade2D = function (o) {
   };
   A.loop = fn => {
     let last = performance.now();
-    (function frame(t) {
-      const dt = Math.min(.05, (t - last) / 1000 || .016); last = t; A.t += dt;
+    const tick = dt => {
+      A.t += dt;
       try {
         ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = bg; ctx.fillRect(0, 0, cv.width, cv.height);
         const sx = shk > .01 ? (Math.random() - .5) * shk : 0, sy = shk > .01 ? (Math.random() - .5) * shk : 0; shk *= Math.pow(.001, dt);
@@ -47,8 +47,9 @@ window.Arcade2D = function (o) {
         ctx.restore(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
       } catch (e) { if (!A.err) { A.err = e; console.error(e); } }
       P.justDown = P.justUp = false;
-      requestAnimationFrame(frame);
-    })(last);
+    };
+    A.step = tick;
+    (function frame(t) { tick(Math.min(.05, (t - last) / 1000 || .016)); last = t; requestAnimationFrame(frame); })(last);
   };
   return A;
 };

@@ -51,8 +51,7 @@ window.Stage3D = function (o) {
   S.loop = fn => {
     let last = performance.now();
     const tmp = new THREE.Vector3();
-    (function frame(t) {
-      const dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
+    const tick = dt => {
       try {
         fn(dt);
         for (let i = bursts.length - 1; i >= 0; i--) {
@@ -73,8 +72,9 @@ window.Stage3D = function (o) {
         if (narrow > 1) { camera.fov = base; camera.updateProjectionMatrix(); }
         camera.position.copy(home);
       } catch (e) { if (!S.err) { S.err = e; console.error(e); } }
-      requestAnimationFrame(frame);
-    })(last);
+    };
+    S.step = tick;
+    (function frame(t) { tick(Math.min(0.05, (t - last) / 1000 || 0.016)); last = t; requestAnimationFrame(frame); })(last);
   };
 
   return S;
